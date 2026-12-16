@@ -14,7 +14,7 @@ def get_weather():
     city = request.args.get('city')
     # check for empty strings or string with only spaces
     if not bool(city.strip()):
-        city = "Kansas City"
+        city = "Leicester"
     weather_data = get_current_weather(city)
 
     # City not found by API
@@ -32,4 +32,5 @@ def get_weather():
 
 
 if __name__ == "__main__":
-   serve(app, host="0.0.0.0", port=8000)
+    #app.run(host="0.0.0.0", port=8000)   # Development server
+    serve(app, host="0.0.0.0", port=8000)   # waitress production server
